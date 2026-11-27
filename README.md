@@ -114,7 +114,7 @@ Regarding missing manufacturing sites and division codes, we used "Unknown" inst
 
 <img src="./images/a1s7.png" alt="Alt text description" width="500">
 
-Part 5: Extract country values
+## Part 5: Extract country values
 
 After examining manufacturing_site column using:
 
@@ -128,14 +128,39 @@ We saw that there were US (USA), CA (Canada), PL (Poland), JP (Japan)
 
 .str.startswith() helped us identify the country codes and .loc assigned them to the new column. Missing manufacturing site info was labeled "Unknown"
 
-Part 6: FG and MTS filtering
+## Part 6: FG and MTS filtering
 
 To calculate safety stock, we needed to focus on items that are held in inventory (MTS) and those that are ready to sell (FG). 
 
-This makes it so the dataset only contains relevant transactions. There were 360 unique SKUs, 20 manufacturing sites, and 55 divisions. 
+This makes it so the dataset only contains relevant transactions. There were 360 unique SKUs, 20 manufacturing sites, and 55 divisions. This also includes the unknowns.
 
 filtered_data["sku_number"].value_counts()
 
 filtered_data["manufacturing_site"].value_counts()
 
 filtered_data["division_code"].value_counts().count()
+
+
+## Part 7: Top and bottom transactions
+
+We looked at the largest and smallest transactions based on order quantity. We used .sort_values() and .head(10) to
+
+1. arrange the values
+2. display first 10 results
+
+Then we created a ne column called total_sales_value by multiplying unit price x order quantity.
+
+filtered_data["total_sales_value"] = (filtered_data["order_quantity"] * filtered_data["unit_price"])
+filtered_data.sample(5)
+
+Then, we were able to identify top and bottom 10 transactions based on total sales value. 
+
+filtered_data.sort_values("total_sales_value", ascending = False).head(10)
+
+# Assignment 2
+
+Here, we are using our cleaned data to do safety stock calculations. We aggregated the cleaned data by SKU numbers and calculated the safety stock at 75%, 90%, and 95% service levels. For the side quest at the end of Assignment 2, we used a non-parametric method using actual demand distributions to compare.
+
+
+## Part 1:
+
