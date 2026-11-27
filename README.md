@@ -15,3 +15,16 @@ Focuses on 'Data Cleaning' where we cleaned and organized raw transaction data. 
 #### Assignment 2: 
 Uses the cleaned data from Assignment 1 to do a safety stock calculations. We aggregated the cleaned data by SKU numbers and calculated the safety stock at 75%, 90%, and 95% service levels. For the side quest at the end of Assignment 2, we used a non-parametric method using actual demand distributions to compare.
 
+### File Descriptions within this repository:
+transaction_data.csv: 
+1. holds 760,460 rows and 9 columns
+2. insert image
+
+meta_data.csv:
+1. holds descriptions of the columns
+2. insert image
+
+notebooks:
+
+Assignment1and2.ipynb (this is the notebook with the compiled assignments) 
+
