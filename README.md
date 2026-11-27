@@ -79,5 +79,63 @@ We can see that there are three things that needed to be addressed: lead time, u
 <img src="./images/a1s4.png" alt="Alt text description" width="500">
 
 Lead time values were abnormally high (up to 2,800 days). Most were 28 days exactly.
+
 unit price has a negative minimum (-1,018). Prices should not be negative numbers. 
+
 order quantity also has a negative (-135). 
+
+## Part 3: Change lead time and unit price
+
+10 transactions had unusually high lead times. The values had added 00 to the correct number (21 --> 2,100 and 28 --> 2,800).
+
+There were also 10 negative unit prices. They seem to be normal prices with a negative sign added accidentally.
+We used .abs() to convert them into positive numbers.
+
+There were also 39,107 negative order quantities, but this could be due to returns/cancellations, so we didn't change these. 
+
+<img src="./images/a1s5.png" alt="Alt text description" width="500">
+
+
+## Part 4: Missing Values (NaN)
+
+We first used 
+
+transactions.isna().sum()
+
+to find the total amount of missing values.
+
+The columns with missing values are sku_number (2,623), inventory_type (13,042), stocking_type (15,173), manufacturing_site (147,478), and division_code (53,231). The columns lead_time, unit_price, transaction_date, and order_quantity had no missing values.
+
+We removed rows with missing SKU numbers, inventory types, and stocking tpes.
+
+<img src="./images/a1s6.png" alt="Alt text description" width="500">
+
+Regarding missing manufacturing sites and division codes, we used "Unknown" instead of removing the rows so we could keep more of the original transaction data.
+
+<img src="./images/a1s7.png" alt="Alt text description" width="500">
+
+Part 5: Extract country values
+
+After examining manufacturing_site column using:
+
+transactions_clean["manufacturing_site"].value_counts()
+
+We created a new column called "country_code" and extrated the info from manufacturing_site.
+
+<img src="./images/a1s8.png" alt="Alt text description" width="500">
+
+We saw that there were US (USA), CA (Canada), PL (Poland), JP (Japan)
+
+.str.startswith() helped us identify the country codes and .loc assigned them to the new column. Missing manufacturing site info was labeled "Unknown"
+
+Part 6: FG and MTS filtering
+
+To calculate safety stock, we needed to focus on items that are held in inventory (MTS) and those that are ready to sell (FG). 
+
+This makes it so the dataset only contains relevant transactions. There were 360 unique SKUs, 20 manufacturing sites, and 55 divisions. 
+
+filtered_data["sku_number"].value_counts()
+
+filtered_data["manufacturing_site"].value_counts()
+
+filtered_data["division_code"].value_counts().count()
