@@ -157,10 +157,52 @@ Then, we were able to identify top and bottom 10 transactions based on total sal
 
 filtered_data.sort_values("total_sales_value", ascending = False).head(10)
 
+
+### Findings:
+
+- The analysis is again done on the FG and MTS subset, so we should end up with safety stock values for 360 SKUs.
+- The lead times are now only 14, 21 or 28 days, which matters because lead time is part of the safety stock formula.
+- The negative order quantities are now converted to positive values. This is important because the standard deviation of order quantity is part of the safety stock formula.
+
 # Assignment 2
 
 Here, we are using our cleaned data to do safety stock calculations. We aggregated the cleaned data by SKU numbers and calculated the safety stock at 75%, 90%, and 95% service levels. For the side quest at the end of Assignment 2, we used a non-parametric method using actual demand distributions to compare.
 
 
-## Part 1:
+## Part 1: Clean data (again)
 
+We repeated the steps from Assignment 1 here. Based on the feedback, we 
+
+1. changed negative order quantities to be converted to positive values with .abs(). We had kept them previously because we believed they could be returns/cancellations.
+2. Missing values were replaced with Unknown (to keep more data)
+3. Corrected lead times and negative unit prices (again)
+
+## Part 2: Group by SKU
+
+The dataset has one row per transaction. Safety stock requires statistics for each individual item. So, we filtered the data to include FG and MTS and rows with known SKU.
+
+We calculated these with .groupby() and .aggregate() which creates a summary table with one row per 360 SKU
+
+<img src="./images/a2s2.png" alt="Alt text description" width="500">
+
+## Part 3: Calculate Z-scores
+
+We found the z-scores for each service level.
+
+<img src="./images/a2s3.png" alt="Alt text description" width="500">
+
+## Part 4: Calculate safety stock
+
+Using this formula: 
+
+Safety stock = z × o × √L
+
+z: service level
+o: standard deviation of order quant
+L: Avg lead time
+
+sku_stats["safety_stock_75"] = z_75 * sku_stats["std_quantity"] * np.sqrt(sku_stats["avg_lead_time"])
+sku_stats["safety_stock_90"] = z_90 * sku_stats["std_quantity"] * np.sqrt(sku_stats["avg_lead_time"])
+sku_stats["safety_stock_95"] = z_95 * sku_stats["std_quantity"] * np.sqrt(sku_stats["avg_lead_time"])
+
+Safety stock **increases** as service level **increases**
