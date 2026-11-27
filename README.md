@@ -1,6 +1,9 @@
 # OM620: Tools and Technologies for Business Analytics
 ## Fall 2026 with Majid Karimi
 
+### *Note:*
+#### If you have trouble seeing the images, right click on one and select "Open image in new tab"
+
 ### Introduction:
 The repository "OM620-Assignments" includes my group assignments created during this class. Assignment 1 and 2 are compiled in a single notebook. Assignment 
 2 draws on feedback from Assignment 1. Mistakes and missing information were addressed in Assignment 2. These assignments draw from the concepts of data cleaning and transformation. The assignments were completed using Python and the Jupyter notebooks in VS Code. Both of the assignments use the same transaction dataset. There are 760,460 rows and 9 columns in this dataset. We used pandas for data cleaning and transformation, NumPy for calculations, nrom from SciPy to find z-scores, and mquantiles from SciPy to do non-parametric analysis.
@@ -17,12 +20,16 @@ Uses the cleaned data from Assignment 1 to do a safety stock calculations. We ag
 
 ### File Descriptions within this repository:
 transaction_data.csv: 
-1. holds 760,460 rows and 9 columns
-2. insert image
+
+holds 760,460 rows and 9 columns
+
+<img src="./images/transactiondata.png" alt="Alt text description" width="500">
 
 meta_data.csv:
-1. holds descriptions of the columns
-2. insert image
+
+holds descriptions of the columns
+
+<img src="./images/metadata.png" alt="Alt text description" width="500">
 
 notebooks:
 
