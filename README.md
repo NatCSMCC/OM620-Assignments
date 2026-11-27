@@ -35,3 +35,10 @@ notebooks:
 
 Assignment1and2.ipynb (this is the notebook with the compiled assignments) 
 
+
+# How to view this notebook:
+
+## 1. Download the repository
+## 2. Launch VS Code
+## 3. Select 
+
