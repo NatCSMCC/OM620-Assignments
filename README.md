@@ -50,3 +50,22 @@ Assignment1and2.ipynb (this is the notebook with the compiled assignments)
 7. Install the jupyter extension in VS Code
 8. Install the necessary packages (pip install pandas numpy scipy jupyter)
 9. Run all
+
+# Let's look at the notebook:
+
+<img src="./images/a1s1.png" alt="Alt text description" width="500">
+
+For this assignment, we are focusing on data cleaning. We want to inspect and fix any issues/errors in the dataset. After importing Pandas and NumPy, we loaded the transaction dataset. 
+
+We used .info() and .sample() to understand the data and see some examples. Putting 5 inside the () shows 5 random samples.
+
+<img src="./images/a1s2.png" alt="Alt text description" width="500">
+
+After running, we can see the column names do not match the naming convention in the metadata. 
+We changed them to this:
+sku_numb3r - has a 3 instead of an e --> change to sku_number  
+Manufacturing Site - has capitalization and a space --> change to manufacturing_site  
+division Code - has capitalization and a space --> change to division_code
+
+<img src="./images/a1s2.png" alt="Alt text description" width="500">
+
