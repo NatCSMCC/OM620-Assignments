@@ -53,6 +53,7 @@ Assignment1and2.ipynb (this is the notebook with the compiled assignments)
 
 # Let's look at the notebook:
 
+## Part 1: Data Cleaning
 <img src="./images/a1s1.png" alt="Alt text description" width="500">
 
 For this assignment, we are focusing on data cleaning. We want to inspect and fix any issues/errors in the dataset. After importing Pandas and NumPy, we loaded the transaction dataset. 
@@ -67,5 +68,16 @@ sku_numb3r - has a 3 instead of an e --> change to sku_number
 Manufacturing Site - has capitalization and a space --> change to manufacturing_site  
 division Code - has capitalization and a space --> change to division_code
 
-<img src="./images/a1s2.png" alt="Alt text description" width="500">
+<img src="./images/a1s3.png" alt="Alt text description" width="500">
 
+
+## Part 2: Data inspection and outliers
+
+Here, we wanted to see if the numerical columns and identity values look correct using .describe()
+
+We can see that there are three things that needed to be addressed: lead time, unit price, and order quantity
+<img src="./images/a1s4.png" alt="Alt text description" width="500">
+
+Lead time values were abnormally high (up to 2,800 days). Most were 28 days exactly.
+unit price has a negative minimum (-1,018). Prices should not be negative numbers. 
+order quantity also has a negative (-135). 
