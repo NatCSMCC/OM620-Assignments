@@ -19,6 +19,9 @@ Focuses on 'Data Cleaning' where we cleaned and organized raw transaction data. 
 Uses the cleaned data from Assignment 1 to do a safety stock calculations. We aggregated the cleaned data by SKU numbers and calculated the safety stock at 75%, 90%, and 95% service levels. For the side quest at the end of Assignment 2, we used a non-parametric method using actual demand distributions to compare.
 
 ### File Descriptions within this repository:
+
+### data:
+
 transaction_data.csv: 
 
 holds 760,460 rows and 9 columns
@@ -31,14 +34,19 @@ holds descriptions of the columns
 
 <img src="./images/metadata.png" alt="Alt text description" width="500">
 
-notebooks:
+### notebooks:
 
 Assignment1and2.ipynb (this is the notebook with the compiled assignments) 
 
 
 # How to view this notebook:
 
-## 1. Download the repository
-## 2. Launch VS Code
-## 3. Select 
-
+1. Download the repository zip file under the green "Code" button
+2. Unzip the file in your file explorer
+3. Launch VS Code (assuming Python is already installed - if not, do so)
+4. Select "open file" in VS Code
+5. Select the unzipped GitHub clone folder that you just downloaded and extracted
+6. Make sure that any datafiles (.csv) are unzipped within your file explorer
+7. Install the jupyter extension in VS Code
+8. Install the necessary packages (pip install pandas numpy scipy jupyter)
+9. Run all
