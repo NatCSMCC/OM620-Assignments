@@ -22,13 +22,13 @@ Uses the cleaned data from Assignment 1 to do a safety stock calculations. We ag
 
 ### data:
 
-transaction_data.csv: 
+_transaction_data.csv:_ 
 
 holds 760,460 rows and 9 columns
 
 <img src="./images/transactiondata.png" alt="Alt text description" width="500">
 
-meta_data.csv:
+_meta_data.csv:_
 
 holds descriptions of the columns
 
@@ -102,7 +102,9 @@ There were also 39,107 negative order quantities, but this could be due to retur
 
 We first used 
 
+```
 transactions.isna().sum()
+```
 
 to find the total amount of missing values.
 
@@ -136,12 +138,13 @@ To calculate safety stock, we needed to focus on items that are held in inventor
 
 This makes it so the dataset only contains relevant transactions. There were 360 unique SKUs, 20 manufacturing sites, and 55 divisions. This also includes the unknowns.
 
+```
 filtered_data["sku_number"].value_counts()
 
 filtered_data["manufacturing_site"].value_counts()
 
 filtered_data["division_code"].value_counts().count()
-
+```
 
 ## Part 7: Top and bottom transactions
 
@@ -150,15 +153,18 @@ We looked at the largest and smallest transactions based on order quantity. We u
 1. arrange the values
 2. display first 10 results
 
-Then we created a ne column called total_sales_value by multiplying unit price x order quantity.
+Then we created a new column called total_sales_value by multiplying unit price x order quantity.
 
+```
 filtered_data["total_sales_value"] = (filtered_data["order_quantity"] * filtered_data["unit_price"])
 filtered_data.sample(5)
+```
 
 Then, we were able to identify top and bottom 10 transactions based on total sales value. 
 
+```
 filtered_data.sort_values("total_sales_value", ascending = False).head(10)
-
+```
 
 ### Findings:
 
@@ -197,15 +203,17 @@ We found the z-scores for each service level.
 
 Using this formula: 
 
-Safety stock = z × o × √L
+**Safety stock = z × o × √L**
 
 z: service level
 o: standard deviation of order quant
 L: Avg lead time
 
+```
 sku_stats["safety_stock_75"] = z_75 * sku_stats["std_quantity"] * np.sqrt(sku_stats["avg_lead_time"])
 sku_stats["safety_stock_90"] = z_90 * sku_stats["std_quantity"] * np.sqrt(sku_stats["avg_lead_time"])
 sku_stats["safety_stock_95"] = z_95 * sku_stats["std_quantity"] * np.sqrt(sku_stats["avg_lead_time"])
+```
 
 Safety stock **increases** as service level **increases**
 
