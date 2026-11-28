@@ -206,3 +206,57 @@ sku_stats["safety_stock_90"] = z_90 * sku_stats["std_quantity"] * np.sqrt(sku_st
 sku_stats["safety_stock_95"] = z_95 * sku_stats["std_quantity"] * np.sqrt(sku_stats["avg_lead_time"])
 
 Safety stock **increases** as service level **increases**
+
+## Part 5: Find largest/smallest/average safety stock
+
+_Here, we focused on 95% service level_
+
+### Largest:
+
+The largest safety stock SKU was A4287F10, requiring about 347 units. There is high demand variability and long lead time (~26 days). Demand changes and restocking takes time, therefore, more inventory is needed. 
+
+### Smallest:
+
+The smallest was 83AE2893, requiring about 35 units. Because of stable demand and short lead time (~14 days), less inventory necessary.
+
+
+### Average:
+
+When we calculated average safety stock across 360 SKUs at 95% service level, we saw that average safety stock was ~102 units and median was ~49.
+The average is higher than median because some items need more safety stock than others. 
+
+_It is important to calculate safety stock separately for each SKU_
+
+# Side Quest: Brief explanation 
+
+Goal: Normal safety stock formula assumes demand has a normal distribution. In reality, that is not always the case because of customer demand. Therefore, we calculated safety stock using non-parametric method (using actual order quant vs assuming normal distribution). 
+
+1. Calculate empirical quantiles
+
+Here, we used mquantiles() from SciPy to calculate 75%, 90%, and 95% quantiles per SKU.
+
+2. Calculate non-parametric safety stock
+
+We calculated results for each SKU and added them to the original safety stock table so we could compare.
+
+3. Comparing
+
+We saw that some SKUs had similar results but others had large differences. Both methods resulted in average safety stock of ~102 units and both identified similar highly demand items as requiring more safety stock. 
+The **non-parametric** shows actual order quantities instead of assuming demand follows normal distribition
+
+<img src="./images/a2sq.png" alt="Alt text description" width="500">
+
+# Findings:
+
+1. Original dataset had 760,460 transactions and many data errors
+2. We corrected outliers and negative unit prices
+3. We handled missing values and organized data
+4. We identified 360 unique FG and MTS SKUs
+5. Safety stock was calculated at 3 service levels
+6. SKU A4287F10 needed most safety stock (~347 units)
+7. SKU 83AE2839 needed least (~35 units)
+8. Non-parametric method showed that normal distribution sometimes overestimates/underestimates safety stock
+
+# Overall: 
+This project showed how Python can be used to clean data, analyze demand, and help with inventory planning. 
+
